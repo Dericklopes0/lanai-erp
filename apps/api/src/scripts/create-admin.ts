@@ -18,7 +18,11 @@ const passwordHash = await new PasswordService().hash(password);
 
 await prisma.user.upsert({
   where: { email },
-  update: {},
+  update: {
+    passwordHash,
+    failedLogins: 0,
+    lockedUntil: null,
+  },
   create: {
     name: 'Administrador',
     email,
